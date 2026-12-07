@@ -9,268 +9,139 @@
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --pink: #ff4d8d;
-      --yellow: #ffd23f;
-      --blue: #3ec5ff;
-      --green: #5be37a;
-      --purple: #b388ff;
-      --ink: #1b1b2f;
-      --paper: #fff8e7;
+      --pink: #ff4d8d; --yellow: #ffd23f; --blue: #3ec5ff; --green: #5be37a;
+      --purple: #b388ff; --ink: #1b1b2f; --paper: #fff8e7; --red: #ff3b3b;
     }
     * { box-sizing: border-box; }
     body {
-      margin: 0;
-      min-height: 100vh;
+      margin: 0; min-height: 100vh;
       font-family: 'Fredoka', 'Comic Sans MS', cursive, sans-serif;
-      color: var(--ink);
-      background-color: var(--yellow);
-      background-image:
-        radial-gradient(circle, rgba(27,27,47,.12) 2px, transparent 2.5px);
-      background-size: 22px 22px;
-      padding: 28px 16px 60px;
+      color: var(--ink); background-color: var(--yellow);
+      background-image: radial-gradient(circle, rgba(27,27,47,.12) 2px, transparent 2.5px);
+      background-size: 22px 22px; padding: 28px 16px 60px;
     }
     .wrap { max-width: 760px; margin: 0 auto; }
-
-    /* Judul */
     .title {
-      font-family: 'Bangers', cursive;
-      font-size: clamp(44px, 9vw, 80px);
-      text-align: center;
-      color: var(--pink);
-      letter-spacing: 3px;
-      margin: 0;
-      text-shadow: 4px 4px 0 var(--ink), 8px 8px 0 var(--blue);
-      transform: rotate(-2deg);
+      font-family: 'Bangers', cursive; font-size: clamp(44px, 9vw, 80px);
+      text-align: center; color: var(--pink); letter-spacing: 3px; margin: 0;
+      text-shadow: 4px 4px 0 var(--ink), 8px 8px 0 var(--blue); transform: rotate(-2deg);
     }
-    .subtitle {
-      text-align: center;
-      font-weight: 700;
-      margin: 14px 0 26px;
-      display: inline-block;
-      width: 100%;
-    }
+    .subtitle { text-align: center; font-weight: 700; margin: 14px 0 26px; }
     .subtitle span {
-      background: #fff;
-      border: 3px solid var(--ink);
-      border-radius: 999px;
-      padding: 6px 16px;
-      box-shadow: 4px 4px 0 var(--ink);
+      background: #fff; border: 3px solid var(--ink); border-radius: 999px;
+      padding: 6px 16px; box-shadow: 4px 4px 0 var(--ink);
     }
-
-    /* Input */
     .row {
-      display: flex;
-      gap: 12px;
-      background: #fff;
-      border: 4px solid var(--ink);
-      border-radius: 22px;
-      padding: 10px;
-      box-shadow: 8px 8px 0 var(--ink);
+      display: flex; gap: 12px; background: #fff; border: 4px solid var(--ink);
+      border-radius: 22px; padding: 10px; box-shadow: 8px 8px 0 var(--ink);
     }
     input {
-      flex: 1;
-      min-width: 0;
-      font-family: inherit;
-      font-size: 17px;
-      font-weight: 600;
-      padding: 12px 14px;
-      border: 3px dashed var(--purple);
-      border-radius: 14px;
-      background: var(--paper);
-      color: var(--ink);
-      outline: none;
+      flex: 1; min-width: 0; font-family: inherit; font-size: 17px; font-weight: 600;
+      padding: 12px 14px; border: 3px dashed var(--purple); border-radius: 14px;
+      background: var(--paper); color: var(--ink); outline: none;
     }
     input:focus { border-style: solid; border-color: var(--pink); }
-    input::placeholder { color: #9a8fb3; }
-
-    /* Tombol */
     button, .btn {
-      font-family: 'Bangers', cursive;
-      font-size: 20px;
-      letter-spacing: 1.5px;
-      padding: 10px 20px;
-      border: 3px solid var(--ink);
-      border-radius: 14px;
-      background: var(--green);
-      color: var(--ink);
-      box-shadow: 4px 4px 0 var(--ink);
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-block;
-      transition: transform .08s, box-shadow .08s;
-      white-space: nowrap;
+      font-family: 'Bangers', cursive; font-size: 20px; letter-spacing: 1.5px;
+      padding: 10px 20px; border: 3px solid var(--ink); border-radius: 14px;
+      background: var(--green); color: var(--ink); box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: transform .08s, box-shadow .08s; white-space: nowrap;
     }
     button:hover, .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
     button:active, .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
-    button:disabled { opacity: .6; cursor: wait; transform: none; box-shadow: 4px 4px 0 var(--ink); }
-
+    button:disabled { opacity: .6; cursor: wait; transform: none; }
     #go { background: var(--pink); color: #fff; text-shadow: 2px 2px 0 var(--ink); }
     .btn-blue { background: var(--blue); }
     .btn-yellow { background: var(--yellow); }
     .btn-purple { background: var(--purple); }
     .btn-green { background: var(--green); }
-
-    /* Pesan */
-    #error {
-      margin-top: 18px;
-      font-weight: 700;
-      font-size: 17px;
-    }
+    #error { margin-top: 18px; font-weight: 700; font-size: 17px; }
     .bubble {
-      display: inline-block;
-      background: #ff6b6b;
-      color: #fff;
-      border: 3px solid var(--ink);
-      border-radius: 16px;
-      padding: 10px 16px;
-      box-shadow: 4px 4px 0 var(--ink);
-      position: relative;
+      display: inline-block; background: #ff6b6b; color: #fff; border: 3px solid var(--ink);
+      border-radius: 16px; padding: 10px 16px; box-shadow: 4px 4px 0 var(--ink);
     }
-
-    /* Kartu hasil */
     .card {
-      position: relative;
-      background: #fff;
-      border: 4px solid var(--ink);
-      border-radius: 24px;
-      padding: 22px;
-      margin-top: 28px;
-      box-shadow: 10px 10px 0 var(--ink);
+      position: relative; background: #fff; border: 4px solid var(--ink);
+      border-radius: 24px; padding: 22px; margin-top: 28px; box-shadow: 10px 10px 0 var(--ink);
       animation: pop .35s cubic-bezier(.2,1.6,.4,1);
     }
     @keyframes pop {
-      from { transform: scale(.8) rotate(-2deg); opacity: 0; }
-      to   { transform: scale(1) rotate(0); opacity: 1; }
+      from { transform: scale(.85) rotate(-2deg); opacity: 0; }
+      to { transform: scale(1) rotate(0); opacity: 1; }
     }
-    .author {
-      display: inline-block;
-      font-family: 'Bangers', cursive;
-      font-size: 26px;
-      letter-spacing: 1px;
-      background: var(--blue);
-      border: 3px solid var(--ink);
-      border-radius: 12px;
-      padding: 2px 14px;
+
+    /* Profil */
+    .profile { display: flex; gap: 14px; align-items: center; }
+    .avatar {
+      width: 84px; height: 84px; flex-shrink: 0; border-radius: 50%;
+      border: 4px solid var(--ink); object-fit: cover; background: var(--paper);
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+    .pname { font-family: 'Bangers', cursive; font-size: 28px; letter-spacing: 1px; line-height: 1.1; word-break: break-word; }
+    .uname { font-weight: 700; color: #555; word-break: break-word; }
+    .verified { color: var(--blue); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
+      font-family: 'Bangers', cursive; font-size: 18px; letter-spacing: 1px;
+      border: 3px solid var(--ink); border-radius: 999px; padding: 2px 12px;
       box-shadow: 3px 3px 0 var(--ink);
-      transform: rotate(-3deg);
     }
-    .desc {
-      font-size: 17px;
-      font-weight: 600;
-      margin: 14px 0 6px;
-      line-height: 1.5;
-      word-wrap: break-word;
+    .badge.live { background: var(--red); color: #fff; }
+    .badge.off { background: var(--green); }
+    .dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); background: #fff; }
+    .badge.live .dot { animation: blink 1s infinite; }
+    @keyframes blink { 50% { opacity: .2; } }
+    .stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 16px;
     }
+    .stat {
+      text-align: center; background: var(--paper); border: 3px solid var(--ink);
+      border-radius: 14px; padding: 8px 4px;
+    }
+    .stat b { display: block; font-family: 'Bangers', cursive; font-size: 22px; letter-spacing: 1px; }
+    .stat small { font-size: 12px; font-weight: 700; color: #555; }
+    .sig { font-size: 14px; font-weight: 600; color: #555; margin-top: 10px; word-break: break-word; }
+
+    .desc { font-size: 17px; font-weight: 600; margin: 16px 0 6px; line-height: 1.5; word-wrap: break-word; }
     .section-title {
-      font-family: 'Bangers', cursive;
-      font-size: 24px;
-      letter-spacing: 1px;
-      margin: 22px 0 10px;
-      color: var(--purple);
-      text-shadow: 2px 2px 0 var(--ink);
+      font-family: 'Bangers', cursive; font-size: 24px; letter-spacing: 1px;
+      margin: 22px 0 10px; color: var(--purple); text-shadow: 2px 2px 0 var(--ink);
     }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
     .note {
-      font-size: 14px;
-      font-weight: 600;
-      color: #555;
-      margin-top: 10px;
-      background: var(--paper);
-      border: 2px dashed var(--ink);
-      border-radius: 12px;
-      padding: 8px 12px;
+      font-size: 14px; font-weight: 600; color: #555; margin-top: 10px;
+      background: var(--paper); border: 2px dashed var(--ink); border-radius: 12px; padding: 8px 12px;
     }
-
-    /* Gambar foto */
-    .photos {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 12px;
-      margin-top: 14px;
-    }
+    .photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 14px; }
     .photos img {
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
-      border: 4px solid var(--ink);
-      border-radius: 16px;
-      box-shadow: 5px 5px 0 var(--ink);
-      background: var(--paper);
-      transition: transform .15s;
+      width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 4px solid var(--ink);
+      border-radius: 16px; box-shadow: 5px 5px 0 var(--ink); background: var(--paper);
     }
-    .photos img:hover { transform: rotate(-2deg) scale(1.03); }
-
-    /* Lirik */
     .lyrics {
-      background: var(--ink);
-      color: #fff;
-      border: 4px solid var(--ink);
-      border-radius: 18px;
-      padding: 16px;
-      white-space: pre-wrap;
-      max-height: 300px;
-      overflow: auto;
-      font-size: 16px;
-      line-height: 1.7;
-      box-shadow: 6px 6px 0 var(--pink);
-    }
-    .lyrics::-webkit-scrollbar { width: 10px; }
-    .lyrics::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 10px; }
-
-    /* Dekorasi */
-    .sticker {
-      position: absolute;
-      top: -22px;
-      right: -14px;
-      font-family: 'Bangers', cursive;
-      font-size: 20px;
-      background: var(--yellow);
-      border: 3px solid var(--ink);
-      border-radius: 50%;
-      width: 74px;
-      height: 74px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transform: rotate(12deg);
-      box-shadow: 3px 3px 0 var(--ink);
-      animation: wiggle 2s ease-in-out infinite;
-    }
-    @keyframes wiggle {
-      0%, 100% { transform: rotate(12deg); }
-      50% { transform: rotate(-6deg) scale(1.08); }
+      background: var(--ink); color: #fff; border: 4px solid var(--ink); border-radius: 18px;
+      padding: 16px; white-space: pre-wrap; max-height: 300px; overflow: auto;
+      font-size: 16px; line-height: 1.7; box-shadow: 6px 6px 0 var(--pink);
     }
     .floaty {
-      position: fixed;
-      font-size: 42px;
-      pointer-events: none;
-      opacity: .5;
-      z-index: -1;
+      position: fixed; font-size: 42px; pointer-events: none; opacity: .5; z-index: -1;
       animation: float 6s ease-in-out infinite;
     }
     @keyframes float {
       0%, 100% { transform: translateY(0) rotate(0); }
       50% { transform: translateY(-20px) rotate(10deg); }
     }
-
     .spinner {
-      display: inline-block;
-      width: 14px;
-      height: 14px;
-      border: 3px solid var(--ink);
-      border-top-color: transparent;
-      border-radius: 50%;
-      animation: spin .6s linear infinite;
-      vertical-align: middle;
-      margin-left: 6px;
+      display: inline-block; width: 14px; height: 14px; border: 3px solid var(--ink);
+      border-top-color: transparent; border-radius: 50%; animation: spin .6s linear infinite;
+      vertical-align: middle; margin-left: 6px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-
     @media (max-width: 560px) {
-      .row { flex-direction: column; box-shadow: 5px 5px 0 var(--ink); }
+      .row { flex-direction: column; }
       button { width: 100%; }
-      .card { box-shadow: 6px 6px 0 var(--ink); padding: 16px; }
-      .sticker { width: 60px; height: 60px; font-size: 16px; top: -18px; right: -8px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .avatar { width: 68px; height: 68px; }
     }
   </style>
 </head>
@@ -296,9 +167,10 @@
 <script>
   const $ = (id) => document.getElementById(id);
   const dl = (src, name) => `/api/download?src=${encodeURIComponent(src)}&name=${encodeURIComponent(name)}`;
+  const fmt = (n) => Number(n || 0).toLocaleString('id-ID');
 
   function escapeHtml(s) {
-    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
   function saveText(text, filename) {
@@ -320,7 +192,6 @@
       $('error').innerHTML = '<span class="bubble">⚠️ Eits, isi link TikTok dulu ya!</span>';
       return;
     }
-
     btn.disabled = true;
     btn.innerHTML = 'MEMPROSES<span class="spinner"></span>';
     try {
@@ -336,14 +207,38 @@
     }
   };
 
+  function profileHtml(p, uniqueId) {
+    if (!p) return `<div class="author-fallback"><span class="badge off"><span class="dot"></span>@${escapeHtml(uniqueId)}</span></div>`;
+    const live = p.live;
+    const badge = live
+      ? `<span class="badge live"><span class="dot"></span>LIVE SEKARANG</span>`
+      : `<span class="badge off"><span class="dot"></span>TIDAK LIVE</span>`;
+    return `
+      <div class="profile">
+        ${p.avatar ? `<img class="avatar" src="${escapeHtml(p.avatar)}" alt="avatar" loading="lazy" />` : ''}
+        <div>
+          <div class="pname">${escapeHtml(p.nickname || uniqueId)} ${p.verified ? '<span class="verified">✔</span>' : ''}</div>
+          <div class="uname">@${escapeHtml(uniqueId)}</div>
+          ${badge}
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>${fmt(p.followers)}</b><small>Pengikut</small></div>
+        <div class="stat"><b>${fmt(p.following)}</b><small>Mengikuti</small></div>
+        <div class="stat"><b>${fmt(p.likes)}</b><small>Suka</small></div>
+        <div class="stat"><b>${fmt(p.videos)}</b><small>Video</small></div>
+      </div>
+      ${p.signature ? `<div class="sig">${escapeHtml(p.signature)}</div>` : ''}`;
+  }
+
   function render(d) {
     const card = document.createElement('div');
     card.className = 'card';
-
     const sticker = d.type === 'photo' ? '📸' : '🎬';
+
     let html = `
-      <div class="sticker">${sticker}</div>
-      <span class="author">@${escapeHtml(d.author)}</span>
+      <div style="position:absolute; top:-22px; right:-14px; font-size:34px;">${sticker}</div>
+      ${profileHtml(d.profile, d.author)}
       <p class="desc">${escapeHtml(d.description)}</p>`;
 
     if (d.type === 'photo') {
@@ -357,29 +252,26 @@
     } else if (d.videoUrl) {
       html += `<div class="section-title">🎬 VIDEO HD</div>
         <div class="actions">
-          <a class="btn btn-green" href="${dl(d.videoUrl, `${d.id}.mp4`)}">⬇️ Download Video</a>
-          <a class="btn btn-blue" target="_blank" href="${escapeHtml(d.videoUrl)}">🔗 Link Langsung</a>
+          <a class="btn btn-green" target="_blank" href="${escapeHtml(d.videoUrl)}">▶️ Buka Video</a>
         </div>
-        <div class="note">💡 Kalau videonya kegedean, pakai "Link Langsung" ya!</div>`;
+        <div class="note">💡 Tahan videonya lalu pilih "Unduh video" untuk menyimpan.</div>`;
     }
 
     if (d.audio?.url) {
       html += `<div class="section-title">🎵 AUDIO</div>
         <div class="actions">
           <a class="btn btn-purple" href="${dl(d.audio.url, `${d.id}_audio.m4a`)}">🎶 Download Audio</a>
-        </div>
-        <div class="note">🎧 Audio asli TikTok (m4a/mp3). Mau MP3 beneran? Butuh ffmpeg di komputermu.</div>`;
+        </div>`;
     }
 
     card.innerHTML = html;
 
-    if (d.lyrics) {
-      const lyricText = d.lyrics.plain || d.lyrics.synced || '';
+    if (d.lyrics && (d.lyrics.plain || d.lyrics.synced)) {
       const section = document.createElement('div');
       section.innerHTML = `<div class="section-title">📝 LIRIK</div>`;
       const pre = document.createElement('div');
       pre.className = 'lyrics';
-      pre.textContent = lyricText;
+      pre.textContent = d.lyrics.plain || d.lyrics.synced;
       const actions = document.createElement('div');
       actions.className = 'actions';
 
@@ -409,4 +301,4 @@
   }
 </script>
 </body>
-  </html>
+</html>
