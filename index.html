@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spy Downloader TikTok 🕵️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pink: #ff4d8d;
+      --yellow: #ffd23f;
+      --blue: #3ec5ff;
+      --green: #5be37a;
+      --purple: #b388ff;
+      --ink: #1b1b2f;
+      --paper: #fff8e7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Fredoka', 'Comic Sans MS', cursive, sans-serif;
+      color: var(--ink);
+      background-color: var(--yellow);
+      background-image:
+        radial-gradient(circle, rgba(27,27,47,.12) 2px, transparent 2.5px);
+      background-size: 22px 22px;
+      padding: 28px 16px 60px;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+
+    /* Judul */
+    .title {
+      font-family: 'Bangers', cursive;
+      font-size: clamp(44px, 9vw, 80px);
+      text-align: center;
+      color: var(--pink);
+      letter-spacing: 3px;
+      margin: 0;
+      text-shadow: 4px 4px 0 var(--ink), 8px 8px 0 var(--blue);
+      transform: rotate(-2deg);
+    }
+    .subtitle {
+      text-align: center;
+      font-weight: 700;
+      margin: 14px 0 26px;
+      display: inline-block;
+      width: 100%;
+    }
+    .subtitle span {
+      background: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      padding: 6px 16px;
+      box-shadow: 4px 4px 0 var(--ink);
+    }
+
+    /* Input */
+    .row {
+      display: flex;
+      gap: 12px;
+      background: #fff;
+      border: 4px solid var(--ink);
+      border-radius: 22px;
+      padding: 10px;
+      box-shadow: 8px 8px 0 var(--ink);
+    }
+    input {
+      flex: 1;
+      min-width: 0;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 600;
+      padding: 12px 14px;
+      border: 3px dashed var(--purple);
+      border-radius: 14px;
+      background: var(--paper);
+      color: var(--ink);
+      outline: none;
+    }
+    input:focus { border-style: solid; border-color: var(--pink); }
+    input::placeholder { color: #9a8fb3; }
+
+    /* Tombol */
+    button, .btn {
+      font-family: 'Bangers', cursive;
+      font-size: 20px;
+      letter-spacing: 1.5px;
+      padding: 10px 20px;
+      border: 3px solid var(--ink);
+      border-radius: 14px;
+      background: var(--green);
+      color: var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: transform .08s, box-shadow .08s;
+      white-space: nowrap;
+    }
+    button:hover, .btn:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0 var(--ink); }
+    button:active, .btn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 var(--ink); }
+    button:disabled { opacity: .6; cursor: wait; transform: none; box-shadow: 4px 4px 0 var(--ink); }
+
+    #go { background: var(--pink); color: #fff; text-shadow: 2px 2px 0 var(--ink); }
+    .btn-blue { background: var(--blue); }
+    .btn-yellow { background: var(--yellow); }
+    .btn-purple { background: var(--purple); }
+    .btn-green { background: var(--green); }
+
+    /* Pesan */
+    #error {
+      margin-top: 18px;
+      font-weight: 700;
+      font-size: 17px;
+    }
+    .bubble {
+      display: inline-block;
+      background: #ff6b6b;
+      color: #fff;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+      padding: 10px 16px;
+      box-shadow: 4px 4px 0 var(--ink);
+      position: relative;
+    }
+
+    /* Kartu hasil */
+    .card {
+      position: relative;
+      background: #fff;
+      border: 4px solid var(--ink);
+      border-radius: 24px;
+      padding: 22px;
+      margin-top: 28px;
+      box-shadow: 10px 10px 0 var(--ink);
+      animation: pop .35s cubic-bezier(.2,1.6,.4,1);
+    }
+    @keyframes pop {
+      from { transform: scale(.8) rotate(-2deg); opacity: 0; }
+      to   { transform: scale(1) rotate(0); opacity: 1; }
+    }
+    .author {
+      display: inline-block;
+      font-family: 'Bangers', cursive;
+      font-size: 26px;
+      letter-spacing: 1px;
+      background: var(--blue);
+      border: 3px solid var(--ink);
+      border-radius: 12px;
+      padding: 2px 14px;
+      box-shadow: 3px 3px 0 var(--ink);
+      transform: rotate(-3deg);
+    }
+    .desc {
+      font-size: 17px;
+      font-weight: 600;
+      margin: 14px 0 6px;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
+    .section-title {
+      font-family: 'Bangers', cursive;
+      font-size: 24px;
+      letter-spacing: 1px;
+      margin: 22px 0 10px;
+      color: var(--purple);
+      text-shadow: 2px 2px 0 var(--ink);
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    .note {
+      font-size: 14px;
+      font-weight: 600;
+      color: #555;
+      margin-top: 10px;
+      background: var(--paper);
+      border: 2px dashed var(--ink);
+      border-radius: 12px;
+      padding: 8px 12px;
+    }
+
+    /* Gambar foto */
+    .photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .photos img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border: 4px solid var(--ink);
+      border-radius: 16px;
+      box-shadow: 5px 5px 0 var(--ink);
+      background: var(--paper);
+      transition: transform .15s;
+    }
+    .photos img:hover { transform: rotate(-2deg) scale(1.03); }
+
+    /* Lirik */
+    .lyrics {
+      background: var(--ink);
+      color: #fff;
+      border: 4px solid var(--ink);
+      border-radius: 18px;
+      padding: 16px;
+      white-space: pre-wrap;
+      max-height: 300px;
+      overflow: auto;
+      font-size: 16px;
+      line-height: 1.7;
+      box-shadow: 6px 6px 0 var(--pink);
+    }
+    .lyrics::-webkit-scrollbar { width: 10px; }
+    .lyrics::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 10px; }
+
+    /* Dekorasi */
+    .sticker {
+      position: absolute;
+      top: -22px;
+      right: -14px;
+      font-family: 'Bangers', cursive;
+      font-size: 20px;
+      background: var(--yellow);
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+      width: 74px;
+      height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(12deg);
+      box-shadow: 3px 3px 0 var(--ink);
+      animation: wiggle 2s ease-in-out infinite;
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(12deg); }
+      50% { transform: rotate(-6deg) scale(1.08); }
+    }
+    .floaty {
+      position: fixed;
+      font-size: 42px;
+      pointer-events: none;
+      opacity: .5;
+      z-index: -1;
+      animation: float 6s ease-in-out infinite;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 14px;
+      height: 14px;
+      border: 3px solid var(--ink);
+      border-top-color: transparent;
+      border-radius: 50%;
+      animation: spin .6s linear infinite;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    @media (max-width: 560px) {
+      .row { flex-direction: column; box-shadow: 5px 5px 0 var(--ink); }
+      button { width: 100%; }
+      .card { box-shadow: 6px 6px 0 var(--ink); padding: 16px; }
+      .sticker { width: 60px; height: 60px; font-size: 16px; top: -18px; right: -8px; }
+    }
+  </style>
+</head>
+<body>
+  <span class="floaty" style="top:8%; left:3%;">🎵</span>
+  <span class="floaty" style="top:20%; right:4%; animation-delay:1s;">🎬</span>
+  <span class="floaty" style="bottom:12%; left:6%; animation-delay:2s;">📸</span>
+  <span class="floaty" style="bottom:8%; right:6%; animation-delay:3s;">📝</span>
+
+  <div class="wrap">
+    <h1 class="title">SPY DOWNLOADER</h1>
+    <div class="subtitle"><span>🕵️ Tempel link TikTok, langsung beres! 🎉</span></div>
+
+    <div class="row">
+      <input id="url" placeholder="https://www.tiktok.com/@..." autocomplete="off" />
+      <button id="go">AMBIL!</button>
+    </div>
+
+    <div id="error"></div>
+    <div id="result"></div>
+  </div>
+
+<script>
+  const $ = (id) => document.getElementById(id);
+  const dl = (src, name) => `/api/download?src=${encodeURIComponent(src)}&name=${encodeURIComponent(name)}`;
+
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
+  function saveText(text, filename) {
+    const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = filename;
+    a.click();
+  }
+
+  $('url').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('go').click(); });
+
+  $('go').onclick = async () => {
+    const url = $('url').value.trim();
+    const btn = $('go');
+    $('error').innerHTML = '';
+    $('result').innerHTML = '';
+    if (!url) {
+      $('error').innerHTML = '<span class="bubble">⚠️ Eits, isi link TikTok dulu ya!</span>';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.innerHTML = 'MEMPROSES<span class="spinner"></span>';
+    try {
+      const r = await fetch('/api/info?url=' + encodeURIComponent(url));
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'Gagal');
+      render(data);
+    } catch (e) {
+      $('error').innerHTML = `<span class="bubble">❌ Yah, gagal: ${escapeHtml(e.message)}</span>`;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'AMBIL!';
+    }
+  };
+
+  function render(d) {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const sticker = d.type === 'photo' ? '📸' : '🎬';
+    let html = `
+      <div class="sticker">${sticker}</div>
+      <span class="author">@${escapeHtml(d.author)}</span>
+      <p class="desc">${escapeHtml(d.description)}</p>`;
+
+    if (d.type === 'photo') {
+      html += `<div class="section-title">📸 FOTO</div>
+        <div class="photos">${d.images.map((src, i) =>
+          `<img src="${escapeHtml(src)}" loading="lazy" alt="foto ${i + 1}" />`).join('')}
+        </div>
+        <div class="actions">${d.images.map((src, i) =>
+          `<a class="btn btn-yellow" href="${dl(src, `foto_${i + 1}.jpg`)}">⬇️ Foto ${i + 1}</a>`).join('')}
+        </div>`;
+    } else if (d.videoUrl) {
+      html += `<div class="section-title">🎬 VIDEO HD</div>
+        <div class="actions">
+          <a class="btn btn-green" href="${dl(d.videoUrl, `${d.id}.mp4`)}">⬇️ Download Video</a>
+          <a class="btn btn-blue" target="_blank" href="${escapeHtml(d.videoUrl)}">🔗 Link Langsung</a>
+        </div>
+        <div class="note">💡 Kalau videonya kegedean, pakai "Link Langsung" ya!</div>`;
+    }
+
+    if (d.audio?.url) {
+      html += `<div class="section-title">🎵 AUDIO</div>
+        <div class="actions">
+          <a class="btn btn-purple" href="${dl(d.audio.url, `${d.id}_audio.m4a`)}">🎶 Download Audio</a>
+        </div>
+        <div class="note">🎧 Audio asli TikTok (m4a/mp3). Mau MP3 beneran? Butuh ffmpeg di komputermu.</div>`;
+    }
+
+    card.innerHTML = html;
+
+    if (d.lyrics) {
+      const lyricText = d.lyrics.plain || d.lyrics.synced || '';
+      const section = document.createElement('div');
+      section.innerHTML = `<div class="section-title">📝 LIRIK</div>`;
+      const pre = document.createElement('div');
+      pre.className = 'lyrics';
+      pre.textContent = lyricText;
+      const actions = document.createElement('div');
+      actions.className = 'actions';
+
+      if (d.lyrics.plain) {
+        const b = document.createElement('button');
+        b.className = 'btn-yellow';
+        b.textContent = '💾 Simpan .txt';
+        b.onclick = () => saveText(d.lyrics.plain, `${d.id}_lirik.txt`);
+        actions.appendChild(b);
+      }
+      if (d.lyrics.synced) {
+        const b = document.createElement('button');
+        b.className = 'btn-blue';
+        b.textContent = '⏱️ Simpan .lrc';
+        b.onclick = () => saveText(d.lyrics.synced, `${d.id}_lirik.lrc`);
+        actions.appendChild(b);
+      }
+      section.appendChild(pre);
+      section.appendChild(actions);
+      card.appendChild(section);
+    } else if (d.audio?.title) {
+      card.insertAdjacentHTML('beforeend',
+        `<div class="note">😢 Lirik untuk "${escapeHtml(d.audio.title)}" belum ketemu.</div>`);
+    }
+
+    $('result').appendChild(card);
+  }
+</script>
+</body>
+  </html>
